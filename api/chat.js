@@ -13,7 +13,7 @@ export default async function handler(req, res) {
       return res.status(500).json({ error: 'Server API key not configured in Vercel.' });
     }
 
-    const selectedModel = model || 'gemini-2.5-flash';
+    const selectedModel = model || 'gemini-3.5-flash-lite'.
     const contents = messages.map((m) => ({
       role: m.role === 'user' ? 'user' : 'model',
       parts: [{ text: m.content }]
