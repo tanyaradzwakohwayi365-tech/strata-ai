@@ -1,0 +1,617 @@
+
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StrataAI — Think Deeper. Execute Faster.</title>
+  <script>
+    document.write('<scr' + 'ipt src="https://cdn.tail' + 'windcss.com"></scr' + 'ipt>');
+    document.write('<scr' + 'ipt src="https://cdn.js' + 'delivr.net/npm/marked/marked.min.js"></scr' + 'ipt>');
+  </script>
+  <style>
+    body { background-color: #0B0F19; color: #F8FAFC; font-family: Inter, system-ui, sans-serif; }
+    .prose pre { background: #060911; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; border: 1px solid #1E293B; }
+    .prose code { color: #818CF8; font-size: 0.9em; }
+    .prose p { margin-bottom: 0.75rem; line-height: 1.65; }
+    .prose ul, .prose ol { margin-left: 1.25rem; margin-bottom: 0.75rem; list-style: disc; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div id="globalBanner" class="hidden bg-indigo-600 text-white text-xs md:text-sm py-2 px-4 text-center font-medium"></div>
+
+  <!-- SCREEN 1: INSTANT-CLARITY LANDING & AUTH SCREEN -->
+  <div id="authScreen" class="flex-1 flex flex-col lg:flex-row items-center justify-center p-6 lg:p-12 max-w-7xl mx-auto gap-12">
+    <div class="flex-1 space-y-6">
+      <div class="flex items-center gap-3">
+        <svg width="42" height="42" viewBox="0 0 200 200" fill="none">
+          <rect width="200" height="200" rx="44" fill="#1E1B4B"/>
+          <path d="M55 62C55 55.37 60.37 50 67 50H145C151.63 50 157 55.37 157 62C157 68.63 151.63 74 145 74H67C60.37 74 55 68.63 55 62Z" fill="#818CF8"/>
+          <path d="M43 100C43 93.37 48.37 88 55 88H145C151.63 88 157 93.37 157 100C157 106.63 151.63 112 145 112H55C48.37 112 43 106.63 43 100Z" fill="#6366F1"/>
+          <path d="M43 138C43 131.37 48.37 126 55 126H133C139.63 126 145 131.37 145 138C145 144.63 139.63 150 133 150H55C48.37 150 43 144.63 43 138Z" fill="#4F46E5"/>
+        </svg>
+        <span class="text-2xl font-bold tracking-tight text-white">Strata<span class="text-indigo-400">AI</span></span>
+      </div>
+
+      <h1 class="text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+        Your All-in-One <span class="text-indigo-400">AI Executive Suite</span>.
+      </h1>
+      <p class="text-slate-300 text-lg leading-relaxed">
+        Ask anything like ChatGPT—or switch into specialized <strong>Business, Viral Marketing, and Code Architect</strong> Power Modes with one-click report exports.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+        <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-xl">
+          <div class="text-indigo-400 font-semibold text-sm mb-1">⚡ Universal AI Chat</div>
+          <p class="text-xs text-slate-400">Answers every question, research topic, writing task, and daily problem instantly.</p>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-xl">
+          <div class="text-indigo-400 font-semibold text-sm mb-1">💼 Business & Strategy Pro</div>
+          <p class="text-xs text-slate-400">Builds pitch decks, business plans, financial models, and contract reviews.</p>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-xl">
+          <div class="text-indigo-400 font-semibold text-sm mb-1">🚀 Viral Marketing Engine</div>
+          <p class="text-xs text-slate-400">Generates high-converting ad copy, SEO articles, and full social campaigns.</p>
+        </div>
+        <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-xl">
+          <div class="text-indigo-400 font-semibold text-sm mb-1">💻 Code & Tech Architect</div>
+          <p class="text-xs text-slate-400">Writes full-stack applications, debugs errors, and designs system architecture.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
+      <div class="flex border-b border-slate-800 mb-6">
+        <button id="tabSignup" onclick="switchAuthTab('signup')" class="flex-1 pb-3 text-sm font-semibold border-b-2 border-indigo-500 text-white">Create Free Account</button>
+        <button id="tabSignin" onclick="switchAuthTab('signin')" class="flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white">Sign In</button>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuth(event)" class="space-y-4">
+        <div id="nameFieldGroup">
+          <label class="block text-xs font-medium text-slate-400 mb-1">Full Name</label>
+          <input id="authName" type="text" placeholder="Enter your name" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Email Address</label>
+          <input id="authEmail" type="email" required placeholder="you@example.com" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-1">Password</label>
+          <input id="authPassword" type="password" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500" />
+        </div>
+        <button id="authSubmitBtn" type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 rounded-lg text-sm transition shadow-lg shadow-indigo-600/20">
+          Create Account & Enter Workspace →
+        </button>
+      </form>
+      <p class="text-xs text-slate-500 text-center mt-4">Includes 5 free AI runs daily • No credit card required</p>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: MAIN AI WORKSPACE -->
+  <div id="appScreen" class="hidden flex-1 flex h-screen overflow-hidden">
+    <aside class="w-72 bg-slate-950 border-r border-slate-800/80 flex flex-col justify-between p-4">
+      <div class="space-y-6 overflow-y-auto">
+        <div class="flex items-center justify-between px-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white">S</div>
+            <span class="font-bold text-lg text-white">Strata<span class="text-indigo-400">AI</span></span>
+          </div>
+          <button onclick="newChat()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1.5 rounded-md">+ New Chat</button>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 px-2 mb-2">Power Modes</div>
+          <div class="space-y-1.5" id="modeList">
+            <button onclick="selectMode('general')" data-mode="general" class="mode-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-between">
+              <span>⚡ General Executive</span>
+              <span class="text-[10px] bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded">FREE</span>
+            </button>
+            <button onclick="selectMode('business')" data-mode="business" class="mode-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:bg-slate-900 flex items-center justify-between">
+              <span>💼 Business & Strategy</span>
+              <span class="pro-badge text-[10px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded">PRO</span>
+            </button>
+            <button onclick="selectMode('marketing')" data-mode="marketing" class="mode-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:bg-slate-900 flex items-center justify-between">
+              <span>🚀 Viral Marketing</span>
+              <span class="pro-badge text-[10px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded">PRO</span>
+            </button>
+            <button onclick="selectMode('tech')" data-mode="tech" class="mode-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:bg-slate-900 flex items-center justify-between">
+              <span>💻 Code & Tech Architect</span>
+              <span class="pro-badge text-[10px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded">PRO</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="founderNavSlot" class="hidden pt-4 border-t border-slate-800">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-400 px-2 mb-2">Founder Access</div>
+          <button onclick="openFounderConsole()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/30 hover:bg-amber-500/20">
+            🛡️ Founder Admin Console
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-3 pt-4 border-t border-slate-800/80">
+        <div id="quotaCard" class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+          <div class="flex justify-between text-xs mb-1.5">
+            <span class="text-slate-400" id="planLabel">Free Plan</span>
+            <span class="text-white font-semibold" id="quotaCounter">5 / 5 left</span>
+          </div>
+          <button id="sidebarUpgradeBtn" onclick="openUpgradeModal()" class="w-full mt-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-95 text-white text-xs font-semibold py-2 rounded-lg">
+            ⚡ Upgrade to Pro
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between px-2 text-xs text-slate-400">
+          <span id="userDisplayEmail" class="truncate max-w-[150px]">user@email.com</span>
+          <button onclick="logout()" class="text-rose-400 hover:underline">Sign Out</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col bg-[#0B0F19]">
+      <div class="h-14 border-b border-slate-800/80 px-6 flex items-center justify-between">
+        <div>
+          <span id="activeModeTitle" class="font-semibold text-sm text-white">⚡ General Executive Mode</span>
+          <span class="text-xs text-slate-500 ml-2 hidden sm:inline">Universal AI Intelligence</span>
+        </div>
+        <button onclick="exportChat()" class="text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+          ⬇ Export Report (.md)
+        </button>
+      </div>
+
+      <div id="chatMessages" class="flex-1 overflow-y-auto p-6 space-y-6">
+        <div id="welcomeHero" class="max-w-2xl mx-auto text-center py-12 space-y-6">
+          <h2 class="text-2xl font-bold text-white">How can StrataAI help you execute today?</h2>
+          <p class="text-sm text-slate-400">Ask any everyday question like ChatGPT, or pick a quick-start prompt below to test professional output.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+            <button onclick="useStarter('Explain quantum computing in simple words and give 3 real business applications.')" class="p-3.5 bg-slate-900/90 hover:bg-slate-800 border border-slate-800 rounded-xl text-xs text-slate-300">
+              💡 "Explain quantum computing simply & give 3 business uses"
+            </button>
+            <button onclick="useStarter('Draft a complete 1-page business plan and pricing model for an online agency.')" class="p-3.5 bg-slate-900/90 hover:bg-slate-800 border border-slate-800 rounded-xl text-xs text-slate-300">
+              💼 "Create a 1-page business plan & pricing strategy"
+            </button>
+            <button onclick="useStarter('Write 5 viral social media hooks and a 3-email launch sequence for a new SaaS app.')" class="p-3.5 bg-slate-900/90 hover:bg-slate-800 border border-slate-800 rounded-xl text-xs text-slate-300">
+              🚀 "Write 5 viral social hooks & an email launch sequence"
+            </button>
+            <button onclick="useStarter('Write a clean, responsive HTML and JavaScript contact form with validation.')" class="p-3.5 bg-slate-900/90 hover:bg-slate-800 border border-slate-800 rounded-xl text-xs text-slate-300">
+              💻 "Build a clean, responsive HTML + JS contact form"
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-slate-800/80 bg-slate-950/60">
+        <form onsubmit="sendMessage(event)" class="max-w-4xl mx-auto flex gap-3">
+          <input id="promptInput" type="text" placeholder="Ask StrataAI anything..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500" />
+          <button type="submit" id="sendBtn" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-3 rounded-xl text-sm transition">
+            Send
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- SCREEN 3: PRO UPGRADE & ACTIVATION MODAL -->
+  <div id="upgradeModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 space-y-5 relative">
+      <button onclick="closeUpgradeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">✕</button>
+      <div class="space-y-1">
+        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">StrataAI Pro</span>
+        <h3 class="text-2xl font-bold text-white">Unlock Unlimited Intelligence</h3>
+        <p class="text-xs text-slate-400">Get unlimited daily AI runs plus full access to Business, Viral Marketing, and Code Architect Power Modes.</p>
+      </div>
+      <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl flex items-center justify-between">
+        <div>
+          <div class="font-bold text-white">Pro Executive Plan</div>
+          <div class="text-xs text-slate-400">Cancel anytime • Instant global access</div>
+        </div>
+        <div id="modalPriceDisplay" class="text-2xl font-extrabold text-indigo-400">$19<span class="text-xs font-normal text-slate-400">/mo</span></div>
+      </div>
+
+      <a id="checkoutAnchor" href="#" target="_blank" onclick="handleCheckoutClick(event)" class="block w-full text-center bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 rounded-xl text-sm transition">
+        Continue to Global Checkout →
+      </a>
+
+      <div class="pt-3 border-t border-slate-800 space-y-2">
+        <div class="text-xs text-slate-400">Have a Pro Activation Key?</div>
+        <div class="flex gap-2">
+          <input id="licenseInput" type="text" placeholder="STRATA-PRO-XXXX" class="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white uppercase" />
+          <button onclick="redeemLicense()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-4 py-2 rounded-lg">Activate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: FOUNDER ADMIN CONSOLE -->
+  <div id="founderModal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-slate-900 border border-amber-500/40 rounded-2xl max-w-2xl w-full p-6 space-y-6 max-h-[90vh] overflow-y-auto relative">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">🛡️ Founder Command Center</span>
+          <h3 class="text-xl font-bold text-white">StrataAI Master Control Panel</h3>
+        </div>
+        <button onclick="closeFounderConsole()" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+          <div class="text-[11px] text-slate-400">Registered Users</div>
+          <div id="statUsers" class="text-xl font-bold text-white mt-1">1</div>
+        </div>
+        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+          <div class="text-[11px] text-slate-400">Active Pro Keys</div>
+          <div id="statKeys" class="text-xl font-bold text-emerald-400 mt-1">1</div>
+        </div>
+        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+          <div class="text-[11px] text-slate-400">Daily Free Limit</div>
+          <div id="statLimit" class="text-xl font-bold text-indigo-400 mt-1">5</div>
+        </div>
+        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+          <div class="text-[11px] text-slate-400">AI Engine Model</div>
+          <div id="statModel" class="text-xs font-bold text-amber-300 mt-2">gemini-2.5-flash</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="space-y-3 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+          <h4 class="text-xs font-bold uppercase text-slate-300">💰 Pricing & Payment Link</h4>
+          <div>
+            <div class="text-xs text-slate-400 mb-1">Pro Display Price ($/mo)</div>
+            <input id="adminPrice" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+          </div>
+          <div>
+            <div class="text-xs text-slate-400 mb-1">Daily Free Message Limit</div>
+            <input id="adminFreeLimit" type="number" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+          </div>
+          <div>
+            <div class="text-xs text-slate-400 mb-1">Payment Checkout URL (Paystack / Lemon Squeezy)</div>
+            <input id="adminCheckoutUrl" type="url" placeholder="https://paystack.com..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+          </div>
+        </div>
+
+        <div class="space-y-3 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+          <h4 class="text-xs font-bold uppercase text-slate-300">🔑 Pro Keys & AI Brain</h4>
+          <div>
+            <div class="text-xs text-slate-400 mb-1">Active AI Model</div>
+            <select id="adminModel" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white">
+              <option value="gemini-2.5-flash">Gemini 2.5 Flash (Fast & High-Volume)</option>
+              <option value="gemini-2.5-pro">Gemini 2.5 Pro (Deep Reasoning)</option>
+            </select>
+          </div>
+          <div>
+            <div class="text-xs text-slate-400 mb-1">Global Top Banner Announcement</div>
+            <input id="adminBanner" type="text" placeholder="Optional banner message..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+          </div>
+          <div class="pt-1">
+            <button onclick="generateProKey()" class="w-full bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold py-2 rounded-lg">
+              + Generate New Pro License Key
+            </button>
+            <div id="generatedKeyBox" class="text-xs font-mono text-amber-300 mt-1.5 text-center"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-3 pt-2">
+        <button onclick="saveAdminSettings()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-xs">
+          Save & Apply Live Changes
+        </button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const FOUNDER_EMAIL = "tanyaradzwakohwayi365@gmail.com";
+
+    const DEFAULT_CONFIG = {
+      price: 19,
+      freeLimit: 5,
+      checkoutUrl: "",
+      model: "gemini-2.5-flash",
+      banner: "",
+      validKeys: ["STRATA-VIP-2026"]
+    };
+
+    const SYSTEM_PROMPTS = {
+      general: "You are StrataAI, an elite, helpful, and highly intelligent AI assistant. Answer any question clearly, accurately, and thoroughly just like ChatGPT, using clean markdown formatting.",
+      business: "You are StrataAI Business & Strategy Pro, a senior management consultant. Deliver structured, executive-ready business plans, financial frameworks, and strategic advice with actionable steps.",
+      marketing: "You are StrataAI Viral Marketing Engine, a Chief Marketing Officer. Write persuasive, high-converting ad copy, SEO content, hooks, and growth funnels tailored to global audiences.",
+      tech: "You are StrataAI Code & Tech Architect, a principal software engineer. Write clean, production-grade code, explain architecture clearly, and solve technical problems with precision."
+    };
+
+    let appConfig = JSON.parse(localStorage.getItem("strata_config")) || DEFAULT_CONFIG;
+    let currentUser = JSON.parse(localStorage.getItem("strata_current_user")) || null;
+    let authMode = "signup";
+    let currentPowerMode = "general";
+    let chatHistory = [];
+
+    function isFounder(user) {
+      return user && user.email && user.email.trim().toLowerCase() === FOUNDER_EMAIL.toLowerCase();
+    }
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById("tabSignup").className = mode === "signup"
+        ? "flex-1 pb-3 text-sm font-semibold border-b-2 border-indigo-500 text-white"
+        : "flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-400";
+      document.getElementById("tabSignin").className = mode === "signin"
+        ? "flex-1 pb-3 text-sm font-semibold border-b-2 border-indigo-500 text-white"
+        : "flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-400";
+      document.getElementById("nameFieldGroup").style.display = mode === "signup" ? "block" : "none";
+      document.getElementById("authSubmitBtn").textContent = mode === "signup"
+        ? "Create Account & Enter Workspace →"
+        : "Sign In to Workspace →";
+    }
+
+    function handleAuth(e) {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const name = document.getElementById("authName").value.trim() || email.split("@")[0];
+      const today = new Date().toDateString();
+
+      let usersDB = JSON.parse(localStorage.getItem("strata_users_db")) || {};
+      if (!usersDB[email]) {
+        usersDB[email] = {
+          name,
+          email,
+          isPro: email === FOUNDER_EMAIL.toLowerCase(),
+          usedToday: 0,
+          lastDate: today
+        };
+      }
+      if (usersDB[email].lastDate !== today) {
+        usersDB[email].usedToday = 0;
+        usersDB[email].lastDate = today;
+      }
+      if (email === FOUNDER_EMAIL.toLowerCase()) {
+        usersDB[email].isPro = true;
+      }
+
+      localStorage.setItem("strata_users_db", JSON.stringify(usersDB));
+      currentUser = usersDB[email];
+      localStorage.setItem("strata_current_user", JSON.stringify(currentUser));
+      enterWorkspace();
+    }
+
+    function enterWorkspace() {
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("appScreen").classList.remove("hidden");
+      document.getElementById("userDisplayEmail").textContent = currentUser.email;
+
+      const founderSlot = document.getElementById("founderNavSlot");
+      if (isFounder(currentUser)) {
+        founderSlot.classList.remove("hidden");
+      } else {
+        founderSlot.remove();
+        document.getElementById("founderModal")?.remove();
+      }
+
+      applyGlobalBanner();
+      updateQuotaUI();
+    }
+
+    function applyGlobalBanner() {
+      const bannerEl = document.getElementById("globalBanner");
+      if (appConfig.banner && appConfig.banner.trim() !== "") {
+        bannerEl.textContent = appConfig.banner;
+        bannerEl.classList.remove("hidden");
+      } else {
+        bannerEl.classList.add("hidden");
+      }
+    }
+
+    function updateQuotaUI() {
+      const proActive = currentUser.isPro || isFounder(currentUser);
+      document.querySelectorAll(".pro-badge").forEach(b => {
+        b.textContent = proActive ? "UNLOCKED" : "PRO";
+        b.className = proActive
+          ? "pro-badge text-[10px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded"
+          : "pro-badge text-[10px] bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded";
+      });
+
+      if (proActive) {
+        document.getElementById("planLabel").textContent = isFounder(currentUser) ? "Founder Unlimited" : "Pro Unlimited";
+        document.getElementById("quotaCounter").textContent = "∞ Runs";
+        document.getElementById("sidebarUpgradeBtn").classList.add("hidden");
+      } else {
+        const left = Math.max(0, appConfig.freeLimit - currentUser.usedToday);
+        document.getElementById("planLabel").textContent = "Free Plan";
+        document.getElementById("quotaCounter").textContent = `${left} / ${appConfig.freeLimit} left`;
+        document.getElementById("sidebarUpgradeBtn").classList.remove("hidden");
+      }
+    }
+
+    function selectMode(mode) {
+      const proActive = currentUser.isPro || isFounder(currentUser);
+      if (mode !== "general" && !proActive) {
+        openUpgradeModal();
+        return;
+      }
+      currentPowerMode = mode;
+      const titles = {
+        general: "⚡ General Executive Mode",
+        business: "💼 Business & Strategy Pro",
+        marketing: "🚀 Viral Marketing Engine",
+        tech: "💻 Code & Tech Architect"
+      };
+      document.getElementById("activeModeTitle").textContent = titles[mode];
+      document.querySelectorAll(".mode-btn").forEach(btn => {
+        btn.className = btn.dataset.mode === mode
+          ? "mode-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-between"
+          : "mode-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:bg-slate-900 flex items-center justify-between";
+      });
+    }
+
+    function useStarter(text) {
+      document.getElementById("promptInput").value = text;
+      sendMessage(new Event("submit"));
+    }
+
+    async function sendMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById("promptInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const proActive = currentUser.isPro || isFounder(currentUser);
+      if (!proActive && currentUser.usedToday >= appConfig.freeLimit) {
+        openUpgradeModal();
+        return;
+      }
+
+      document.getElementById("welcomeHero")?.remove();
+      input.value = "";
+      appendMessage("user", text);
+      chatHistory.push({ role: "user", content: text });
+
+      const loadingId = appendMessage("assistant", "*Thinking...*");
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            messages: chatHistory,
+            systemInstruction: SYSTEM_PROMPTS[currentPowerMode],
+            model: appConfig.model
+          })
+        });
+        const data = await res.json();
+        const reply = data.reply || data.error || "Unable to respond right now.";
+        document.getElementById(loadingId).innerHTML = typeof marked !== "undefined" ? marked.parse(reply) : reply;
+        chatHistory.push({ role: "assistant", content: reply });
+
+        if (!proActive) {
+          currentUser.usedToday += 1;
+          syncUser();
+          updateQuotaUI();
+        }
+      } catch (err) {
+        document.getElementById(loadingId).textContent = "Network error. Please try again.";
+      }
+    }
+
+    function appendMessage(role, markdownText) {
+      const id = "msg-" + Date.now() + Math.random().toString(36).slice(2, 6);
+      const container = document.getElementById("chatMessages");
+      const wrapper = document.createElement("div");
+      wrapper.className = role === "user" ? "flex justify-end" : "flex justify-start";
+
+      const rendered = typeof marked !== "undefined" ? marked.parse(markdownText) : markdownText;
+      wrapper.innerHTML = role === "user"
+        ? `<div class="bg-indigo-600 text-white px-4 py-3 rounded-2xl rounded-br-sm max-w-2xl text-sm">${markdownText}</div>`
+        : `<div id="${id}" class="prose prose-invert bg-slate-900 border border-slate-800 px-5 py-4 rounded-2xl rounded-bl-sm max-w-3xl text-sm text-slate-200">${rendered}</div>`;
+
+      container.appendChild(wrapper);
+      container.scrollTop = container.scrollHeight;
+      return id;
+    }
+
+    function newChat() {
+      chatHistory = [];
+      document.getElementById("chatMessages").innerHTML = `<div class="py-12 text-center text-slate-400 text-sm">New workspace session started. Ask StrataAI anything!</div>`;
+    }
+
+    function exportChat() {
+      if (!chatHistory.length) return alert("Start a conversation first to export a report.");
+      const content = chatHistory.map(m => `### ${m.role.toUpperCase()}\n${m.content}\n`).join("\n---\n\n");
+      const blob = new Blob([`# StrataAI Executive Report\n\n${content}`], { type: "text/markdown" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `StrataAI-Report-${Date.now()}.md`;
+      a.click();
+    }
+
+    function openUpgradeModal() {
+      document.getElementById("modalPriceDisplay").innerHTML = `$${appConfig.price}<span class="text-xs font-normal text-slate-400">/mo</span>`;
+      const anchor = document.getElementById("checkoutAnchor");
+
+      anchor.href = appConfig.checkoutUrl || "#";
+      document.getElementById("upgradeModal").classList.remove("hidden");
+    }
+    function closeUpgradeModal() {
+      document.getElementById("upgradeModal").classList.add("hidden");
+    }
+    function handleCheckoutClick(e) {
+      if (!appConfig.checkoutUrl) {
+        e.preventDefault();
+        alert("Online card checkout is launching shortly! Use a Pro Activation Key below for instant access.");
+      }
+    }
+    function redeemLicense() {
+      const key = document.getElementById("licenseInput").value.trim().toUpperCase();
+      if (appConfig.validKeys.includes(key)) {
+        currentUser.isPro = true;
+        syncUser();
+        updateQuotaUI();
+        closeUpgradeModal();
+        alert("StrataAI Pro Unlocked! All Power Modes and unlimited messages are now active.");
+      } else {
+        alert("Invalid activation key.");
+      }
+    }
+
+    function openFounderConsole() {
+      if (!isFounder(currentUser)) return;
+      const usersDB = JSON.parse(localStorage.getItem("strata_users_db")) || {};
+      document.getElementById("statUsers").textContent = Object.keys(usersDB).length;
+      document.getElementById("statKeys").textContent = appConfig.validKeys.length;
+      document.getElementById("statLimit").textContent = appConfig.freeLimit;
+      document.getElementById("statModel").textContent = appConfig.model;
+
+      document.getElementById("adminPrice").value = appConfig.price;
+      document.getElementById("adminFreeLimit").value = appConfig.freeLimit;
+      document.getElementById("adminCheckoutUrl").value = appConfig.checkoutUrl;
+      document.getElementById("adminModel").value = appConfig.model;
+      document.getElementById("adminBanner").value = appConfig.banner;
+      document.getElementById("founderModal").classList.remove("hidden");
+    }
+    function closeFounderConsole() {
+      document.getElementById("founderModal")?.classList.add("hidden");
+    }
+    function generateProKey() {
+      if (!isFounder(currentUser)) return;
+      const newKey = "STRATA-PRO-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+      appConfig.validKeys.push(newKey);
+      localStorage.setItem("strata_config", JSON.stringify(appConfig));
+      document.getElementById("generatedKeyBox").textContent = "New Key Created: " + newKey;
+      document.getElementById("statKeys").textContent = appConfig.validKeys.length;
+    }
+    function saveAdminSettings() {
+      if (!isFounder(currentUser)) return;
+      appConfig.price = Number(document.getElementById("adminPrice").value) || 19;
+      appConfig.freeLimit = Number(document.getElementById("adminFreeLimit").value) || 5;
+      appConfig.checkoutUrl = document.getElementById("adminCheckoutUrl").value.trim();
+      appConfig.model = document.getElementById("adminModel").value;
+      appConfig.banner = document.getElementById("adminBanner").value.trim();
+      localStorage.setItem("strata_config", JSON.stringify(appConfig));
+      applyGlobalBanner();
+      updateQuotaUI();
+      closeFounderConsole();
+      alert("Founder settings saved and applied live!");
+    }
+
+    function syncUser() {
+      let usersDB = JSON.parse(localStorage.getItem("strata_users_db")) || {};
+      usersDB[currentUser.email] = currentUser;
+      localStorage.setItem("strata_users_db", JSON.stringify(usersDB));
+      localStorage.setItem("strata_current_user", JSON.stringify(currentUser));
+    }
+
+    function logout() {
+      localStorage.removeItem("strata_current_user");
+      location.reload();
+    }
+
+    if (currentUser) {
+      enterWorkspace();
+    }
+  </script>
+</body>
+</html>
+
+ 
+ 
+
+ 
+ 
+ 
